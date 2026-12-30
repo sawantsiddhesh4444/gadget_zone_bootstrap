@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart — Gadget Zone</title>
+   <link rel="icon" type="image/jpg" href="image/logo gadget zone.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="bg-light">
+
+  <nav class="navbar navbar-expand-xl navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-info" href="index.html"><i class="bi bi-cpu-fill me-1"></i> Gadget Zone</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-xl-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="product.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          
+          <li class="nav-item"><a class="nav-link active" href="cart.html">Cart <span class="badge bg-info text-dark cart-count ms-1" style="display:none"></span></a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+   
+
+  <main class="container my-5">
+    <h3 class="fw-bold mb-4">Shopping Cart</h3>
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="card border-0 shadow-sm p-3" id="cart-items"></div>
+      </div> 
+      <div class="col-lg-4">
+        <div class="card border-0 shadow-sm p-4">
+          <h5 class="fw-bold mb-3">Order Summary</h5>
+          <div class="d-flex justify-content-between mb-2">
+            <span>Subtotal</span>
+            <span id="subtotal">₹0</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span>Delivery</span>
+            <span class="text-success">FREE</span>
+          </div>
+          <hr>
+          <div class="d-flex justify-content-between fw-bold fs-5 mb-4">
+            <span>Total</span>
+            <span id="total">₹0/<span>
+          </div>
+          <a href="checkout.html" class="btn btn-info w-100 fw-bold" id="checkout-btn">Proceed to Checkout</a>
+          <a href="product.html" class="btn btn-outline-dark w-100 mt-2">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- Promo strip -->
+  <div class="promo-banner py-2 text-center fw-semibold small">
+    <i class="bi bi-lightning-charge-fill me-1"></i> Festive Sale — Flat 15% off on audio gear &nbsp;|&nbsp; Free express delivery above ₹5,000
+  </div>
+
+
+  <script src="js/app.js"></script>
+  <script>
+    function renderCart() {
+      const cart = getCart();
+      const container = document.getElementById("cart-items");
+      container.innerHTML = "";
+      let subtotal = 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="empty-state">
+          <i class="bi bi-cart-x"></i>
+          <p class="mb-1 fw-semibold">Your cart is empty</p>
+          <p class="small mb-3">Looks like you haven't added any gadgets yet.</p>
+          <a href="product.html" class="btn btn-info fw-semibold">Browse Gadgets</a>
+        </div>`;
+        document.getElementById("subtotal").textContent = "₹0";
+        document.getElementById("total").textContent = "₹0";
+        document.getElementById("checkout-btn").classList.add("disabled");
+        return;
+      }
+
+      document.getElementById("checkout-btn").classList.remove("disabled");
+
+      cart.forEach(entry => {
+        const p = PRODUCTS.find(item => item.id === entry.id);
+        if (!p) return;
+        const itemTotal = p.price * entry.qty;
+        subtotal += itemTotal;
+        
+
+        container.innerHTML += `
+          <div class="d-flex align-items-center justify-content-between border-bottom py-3">
+            <div class="d-flex align-items-center gap-3">
+              <img src="${p.img}" width="80" height="80" class="rounded object-fit-cover" alt="${p.name}">
+              <div>
+                <h6 class="fw-bold mb-1"><a href="product-detail.html?id=${p.id}" class="text-decoration-none text-dark">${p.name}</a></h6>
+                <small class="text-muted">${formatINR(p.price)} each</small>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <span class="fw-bold price" style="min-width: 90px; text-align: right;">${formatINR(itemTotal)}</span>
+              <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-outline-secondary btn-sm" onclick="changeQty(${p.id}, -1)">-</button>
+                <span class="fw-bold px-2">${entry.qty}</span>
+                <button class="btn btn-outline-secondary btn-sm" onclick="changeQty(${p.id}, 1)">+</button>
+                <button class="btn btn-outline-danger btn-sm ms-1" onclick="removeItem(${p.id})"><i class="bi bi-trash"></i></button>
+              </div>
+            </div>
+          </div>`;
+      });
+
+      document.getElementById("subtotal").textContent = formatINR(subtotal);
+      document.getElementById("total").textContent = formatINR(subtotal);
+    }
+
+    function changeQty(id, delta) {
+      let cart = getCart();
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      saveCart(cart);
+      renderCart();
+    }
+
+    function removeItem(id) {
+      saveCart(getCart().filter(i => i.id !== id));
+      renderCart();
+    }
+
+    document.addEventListener("DOMContentLoaded", renderCart);
+  </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products — Gadget Zone</title>
+   <link rel="icon" type="image/jpg" href="image/logo gadget zone.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/bootstrap.bundle.min.js"></script>
+  
+</head>
+<body class="bg-light">
+
+  <nav class="navbar navbar-expand-xl navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-info" href="index.html"><i class="bi bi-cpu-fill me-1"></i> Gadget Zone</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="product.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html">Cart <span class="badge bg-info text-dark cart-count ms-1" style="display:none"></span></a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        </ul>
+      </div> 
+    </div>
+  </nav>
+
+  <main class="container my-5">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <h2 class="fw-bold mb-1">All Gadgets</h2>
+        <p class="text-muted small mb-0">Browse our full catalog of smartphones, laptops, audio and wearables.</p>
+      </div>
+      <span class="badge text-bg-dark fs-6" id="result-count">12 products</span>
+    </div>
+    <div class="row g-4">
+      <!-- Sidebar Filter -->
+      <aside class="col-lg-3">
+        <div class="card border-0 shadow-sm p-3" style="position: sticky; top: 90px;">
+          <h5 class="fw-bold mb-3">Filter Gadgets</h5>
+          <label class="form-label small fw-semibold">Search</label>
+          <input type="text" id="searchInput" class="form-control mb-3" placeholder="e.g. MacBook, Sony..." oninput="renderCatalog()">
+          <label class="form-label small fw-semibold">Category</label>
+          <select id="categoryFilter" class="form-select mb-3" onchange="renderCatalog()">
+            <option value="All">All Categories</option>
+            <option value="Smartphones">Smartphones</option>
+            <option value="Laptops">Laptops</option>
+            <option value="Audio">Audio</option>
+            <option value="Wearables">Wearables</option>
+          </select>
+          <button class="btn btn-dark w-100" onclick="renderCatalog()">Apply Filters</button>
+        </div>
+      </aside>
+
+      <!-- Product Grid -->
+      <section class="col-lg-9">
+        <div class="row row-cols-1 row-cols-md-3 g-4" id="catalog-grid">
+          <div class="col product-card" data-category="Smartphones" data-name="Galaxy S24 Ultra" data-spec="6.8&quot; QHD+ AMOLED, 200MP camera, Snapdragon 8 Gen 3">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="image/galaxy-s24-ultra.jpg" class="card-img-top" alt="Galaxy S24 Ultra">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-secondary align-self-start mb-2">Smartphones</span>
+                <h6 class="card-title fw-bold"><a href="product-detail.html?id=1" class="text-decoration-none text-dark">Galaxy S24 Ultra</a></h6>
+                <p class="card-text text-muted small">6.8&quot; QHD+ AMOLED, 200MP camera, Snapdragon 8 Gen 3</p>
+                <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                  <span class="price">₹1,29,999</span>
+                  <div>
+                    <button class="btn btn-info btn-sm fw-semibold" onclick="addToCart(1)">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col product-card" data-category="Smartphones" data-name="iPhone 15 Pro" data-spec="6.1&quot; Super Retina XDR, A17 Pro chip, Titanium body">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="image/iphone-15-pro.jpg" class="card-img-top" alt="iPhone 15 Pro">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-secondary align-self-start mb-2">Smartphones</span>
+                <h6 class="card-title fw-bold"><a href="product-detail.html?id=2" class="text-decoration-none text-dark">iPhone 15 Pro</a></h6>
+                <p class="card-text text-muted small">6.1&quot; Super Retina XDR, A17 Pro chip, Titanium body</p>
+                <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                  <span class="price">₹1,34,900</span>
+                  <div>
+                    <button class="btn btn-info btn-sm fw-semibold" onclick="addToCart(2)">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col product-card" data-category="Smartphones" data-name="Pixel 8 Pro" data-spec="6.7&quot; LTPO OLED, Google Tensor G3, AI camera">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="image/pixel-8-pro.jpg" class="card-img-top" alt="Pixel 8 Pro">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-secondary align-self-start mb-2">Smartphones</span>
+                <h6 class="card-title fw-bold"><a href="product-detail.html?id=3" class="text-decoration-none text-dark">Pixel 8 Pro</a></h6>
+                <p class="card-text text-muted small">6.7&quot; LTPO OLED, Google Tensor G3, AI camera</p>
+                <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                  <span class="price">₹1,06,999</span>
+                  <div>
+                    <button class="btn btn-info btn-sm fw-semibold" onclick="addToCart(3)">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col product-card" data-category="Laptops" data-name="MacBook Air M3" data-spec="13.6&quot; Liquid Retina, Apple M3 chip, 18hr battery">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="image/macbook-air-m3.jpg" class="card-img-top" alt="MacBook Air M3">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-secondary align-self-start mb-2">Laptops</span>
+                <h6 class="card-title fw-bold"><a href="product-detail.html?id=4" class="text-decoration-none text-dark">MacBook Air M3</a></h6>
+                <p class="card-text text-muted small">13.6&quot; Liquid Retina, Apple M3 chip, 18hr battery</p>
+                <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                  <span class="price">₹1,14,900</span>
+                  <div>
+                    <button class="btn btn-info btn-sm fw-semibold" onclick="addToCart(4)">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col product-card" data-category="Laptops" data-name="ThinkPad X1 Carbon" data-spec="14&quot; 2.8K OLED, Intel Core Ultra 7, 1.09kg">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="image/thinkpad-x1-carbon.jpg" class="card-img-top" alt="ThinkPad X1 Carbon">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-secondary align-self-start mb-2">Laptops</span>
+                <h6 class="card-title fw-bold"><a href="product-detail.html?id=5" class="text-decoration-none text-dark">ThinkPad X1 Carbon</a></h6>
+                <p class="card-text text-muted small">14&quot; 2.8K OLED, Intel Core Ultra 7, 1.09kg</p>
+                <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                  <span class="price">₹1,49,990</span>
+                  <div>
+                    <button class="btn btn-info btn-sm fw-semibold" onclick="addToCart(5)">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col product-card" data-category="Laptops" data-name="Dell XPS 14" data-spec="14.5&quot; 3.2K OLED touch, RTX graphics, CNC aluminium">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="image/dell-xps-14.jpg" class="card-img-top" alt="Dell XPS 14">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-secondary align-self-start mb-2">Laptops</span>
+                <h6 class="card-title fw-bold"><a href="product-detail.html?id=6" class="text-decoration-none text-dark">Dell XPS 14</a></h6>
+                <p class="card-text text-muted small">14.5&quot; 3.2K OLED touch, RTX graphics, CNC aluminium</p>
+                <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                  <span class="price">₹1,59,990</span>
+                  <div>
+                    <button class="btn btn-info btn-sm fw-semibold" onclick="addToCart(6)">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col product-card" data-category="Audio" data-name="Sony WH-1000XM5" data-spec="Industry-leading ANC, 30hr battery, Hi-Res audio">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="image/sony-wh1000xm5.jpg" class="card-img-top" alt="Sony WH-1000XM5">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-secondary align-self-start mb-2">Audio</span>
+                <h6 class="card-title fw-bold"><a href="product-detail.html?id=7" class="text-decoration-none text-dark">Sony WH-1000XM5</a></h6>
+                <p class="card-text text-muted small">Industry-leading ANC, 30hr battery, Hi-Res audio</p>
+                <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                  <span class="price">₹29,990</span>
+                  <div>
+                    <button class="btn btn-info btn-sm fw-semibold" onclick="addToCart(7)">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col product-card" data-category="Audio" data-name="AirPods Pro 2" data-spec="Adaptive ANC, USB-C, Spatial Audio">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="image/airpods-pro-2.jpg" class="card-img-top" alt="AirPods Pro 2">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-secondary align-self-start mb-2">Audio</span>
+                <h6 class="card-title fw-bold"><a href="product-detail.html?id=8" class="text-decoration-none text-dark">AirPods Pro 2</a></h6>
+                <p class="card-text text-muted small">Adaptive ANC, USB-C, Spatial Audio</p>
+                <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                  <span class="price">₹24,900</span>
+                  <div>
+                    <button class="btn btn-info btn-sm fw-semibold" onclick="addToCart(8)">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col product-card" data-category="Audio" data-name="JBL Charge 5" data-spec="Portable speaker, 20hr playtime, IP67 waterproof">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="image/jbl-charge-5.jpg" class="card-img-top" alt="JBL Charge 5">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-secondary align-self-start mb-2">Audio</span>
+                <h6 class="card-title fw-bold"><a href="product-detail.html?id=9" class="text-decoration-none text-dark">JBL Charge 5</a></h6>
+                <p class="card-text text-muted small">Portable speaker, 20hr playtime, IP67 waterproof</p>
+                <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                  <span class="price">₹14,999</span>
+                  <div>
+                    <button class="btn btn-info btn-sm fw-semibold" onclick="addToCart(9)">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col product-card" data-category="Wearables" data-name="Apple Watch Ultra 2" data-spec="49mm titanium case, dual GPS, 36hr battery">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="image/apple-watch-ultra-2.jpg" class="card-img-top" alt="Apple Watch Ultra 2">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-secondary align-self-start mb-2">Wearables</span>
+                <h6 class="card-title fw-bold"><a href="product-detail.html?id=10" class="text-decoration-none text-dark">Apple Watch Ultra 2</a></h6>
+                <p class="card-text text-muted small">49mm titanium case, dual GPS, 36hr battery</p>
+                <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                  <span class="price">₹89,900</span>
+                  <div>
+                    <button class="btn btn-info btn-sm fw-semibold" onclick="addToCart(10)">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col product-card" data-category="Wearables" data-name="Galaxy Watch 6" data-spec="44mm AMOLED, Wear OS, ECG &amp; sleep tracking">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="image/galaxy-watch-6.jpg" class="card-img-top" alt="Galaxy Watch 6">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-secondary align-self-start mb-2">Wearables</span>
+                <h6 class="card-title fw-bold"><a href="product-detail.html?id=11" class="text-decoration-none text-dark">Galaxy Watch 6</a></h6>
+                <p class="card-text text-muted small">44mm AMOLED, Wear OS, ECG &amp; sleep tracking</p>
+                <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                  <span class="price">₹27,999</span>
+                  <div>
+                    <button class="btn btn-info btn-sm fw-semibold" onclick="addToCart(11)">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col product-card" data-category="Wearables" data-name="Mi Band 8 Pro" data-spec="1.74&quot; AMOLED, AMOLED always-on, 150 modes">
+            <div class="card h-100 border-0 shadow-sm">
+              <img src="image/mi-band-8-pro.jpg" class="card-img-top" alt="Mi Band 8 Pro">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-secondary align-self-start mb-2">Wearables</span>
+                <h6 class="card-title fw-bold"><a href="product-detail.html?id=12" class="text-decoration-none text-dark">Mi Band 8 Pro</a></h6>
+                <p class="card-text text-muted small">1.74&quot; AMOLED, AMOLED always-on, 150 modes</p>
+                <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+                  <span class="price">₹3,999</span>
+                  <div>
+                    <button class="btn btn-info btn-sm fw-semibold" onclick="addToCart(12)">Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 d-none" id="no-products">
+            <div class="alert alert-info">No gadgets match your filter.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    function renderCatalog() {
+      const term = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      const cards = document.querySelectorAll(".product-card");
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const matchesCategory = cat === "All" || card.dataset.category === cat;
+        const matchesSearch = `${card.dataset.name} ${card.dataset.spec}`.toLowerCase().includes(term);
+        const isVisible = matchesCategory && matchesSearch;
+        card.classList.toggle("d-none", !isVisible);
+        if (isVisible) visibleCount++;
+      });
+
+      document.getElementById("no-products").classList.toggle("d-none", visibleCount > 0);
+      document.getElementById("result-count").textContent =
+        visibleCount === 1 ? "1 product" : visibleCount + " products";
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      const cat = new URLSearchParams(window.location.search).get("cat");
+      if (cat) document.getElementById("categoryFilter").value = cat;
+      renderCatalog();
+    });
+  </script>
+</body>
+</html>

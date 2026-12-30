@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Details — Gadget Zone</title>
+   <link rel="icon" type="image/jpg" href="image/logo gadget zone.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-xl navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-info" href="index.html">
+        <i class="bi bi-cpu-fill me-1"></i> Gadget Zone
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="product.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html">Cart <span class="badge bg-info text-dark cart-count ms-1" style="display:none"></span></a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <div class="container mt-4">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+        <li class="breadcrumb-item"><a href="product.html" class="text-decoration-none">Products</a></li>
+        <li class="breadcrumb-item active" id="crumb-name">Gadget Details</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- Product Detail Section -->
+  <main class="container my-4">
+    <div class="card border-0 shadow-sm p-4" id="detail-container">
+      <div class="row g-4 align-items-center">
+        <!-- Image Gallery -->
+        <div class="col-md-5 text-center">
+          <img id="prod-img" src="" class="img-fluid rounded-3 border mb-3 product-detail-image" alt="Gadget Image">
+        </div>
+
+        <!-- Product Info & Actions -->
+        <div class="col-md-7">
+          <span class="badge text-bg-secondary mb-2" id="prod-cat">Category</span>
+          <h2 class="fw-bold mb-1" id="prod-name">Product Name</h2>
+          <div class="text-info small mb-3">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-half"></i>
+            <span class="text-muted ms-1">(4.5 / 5 • 128 Verified Reviews)</span>
+          </div>
+
+          <h3 class="fw-bold text-dark mb-2" id="prod-price">₹0</h3>
+          <p class="text-success small fw-semibold mb-3"><i class="bi bi-check-circle-fill"></i> In Stock — Free Express Delivery</p>
+          <p class="text-muted" id="prod-spec">Specifications summary</p>
+
+          <!-- Action Buttons -->
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <button class="btn btn-info btn-lg fw-bold px-4" id="btn-add-cart">
+              <i class="bi bi-cart-plus me-1"></i> Add to Cart
+            </button>
+          </div>
+
+          <!-- Highlights -->
+          <div class="row g-2 text-center small border-top pt-3">
+            <div class="col-4"><i class="bi bi-shield-check text-primary fs-5 d-block"></i>1 Year Warranty</div>
+            <div class="col-4"><i class="bi bi-arrow-repeat text-primary fs-5 d-block"></i>7-Day Replacement</div>
+            <div class="col-4"><i class="bi bi-patch-check text-primary fs-5 d-block"></i>100% Genuine</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Specs Table -->
+      <div class="mt-5 pt-4 border-top">
+        <h5 class="fw-bold mb-3">Technical Specifications</h5>
+        <table class="table table-striped table-bordered small mb-0">
+          <tbody>
+            <tr><th class="w-25">Brand &amp; Model</th><td id="spec-model">—</td></tr>
+            <tr><th>Category</th><td id="spec-cat">—</td></tr>
+            <tr><th>Key Hardware</th><td id="spec-hw">—</td></tr>
+            <tr><th>Box Contents</th><td>Main Device, USB-C Charging Cable, User Manual, Warranty Card</td></tr>
+            <tr><th>Warranty</th><td>1 Year Manufacturer Warranty</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const productId = parseInt(params.get("id")) || 1;
+    const product = PRODUCTS.find(p => p.id === productId) || PRODUCTS[0];
+
+    document.title = `${product.name} — Gadget Zone`;
+    document.getElementById("crumb-name").textContent = product.name;
+    document.getElementById("prod-cat").textContent = product.category;
+    document.getElementById("prod-name").textContent = product.name;
+    document.getElementById("prod-price").textContent = formatINR(product.price);
+    document.getElementById("prod-spec").textContent = product.spec;
+    document.getElementById("prod-img").src = product.img;
+    document.getElementById("prod-img").alt = product.name;
+
+    document.getElementById("spec-model").textContent = product.name;
+    document.getElementById("spec-cat").textContent = product.category;
+    document.getElementById("spec-hw").textContent = product.spec;
+
+    document.getElementById("btn-add-cart").onclick = () => addToCart(product.id);
+  </script>
+</body>
+</html>

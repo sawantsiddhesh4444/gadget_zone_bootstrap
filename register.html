@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register — Gadget Zone</title>
+   <link rel="icon" type="image/jpg" href="image/logo gadget zone.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/bootstrap.bundle.min.js"></script>
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-xl navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-info" href="index.html"><i class="bi bi-cpu-fill me-1"></i> Gadget Zone</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-xl-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="product.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html">Cart <span class="badge bg-info text-dark cart-count ms-1" style="display:none"></span></a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-auto py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="card auth-card shadow-sm p-4 text-center">
+          <span class="auth-icon"><i class="bi bi-person-plus-fill"></i></span>
+          <h4 class="fw-bold mb-1">Create Account</h4>
+          <p class="text-muted text-center small mb-4">Join Gadget Zone for faster checkout &amp; deals</p>
+          <form onsubmit="event.preventDefault(); alert('Account created!'); window.location.href='login.html';">
+            <div class="mb-3 text-start">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-control" required placeholder="enter your name">
+            </div>
+            <div class="mb-3 text-start">
+              <label class="form-label">Email Address</label>
+              <input type="email" class="form-control" required placeholder="abc@example.com">
+            </div>
+            <div class="mb-3 text-start">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control" required placeholder="Minimum 8 characters">
+            </div>
+            <button type="submit" class="btn btn-dark w-100 fw-bold mb-3">Register</button>
+          </form>
+          <p class="text-center small mb-0">Already have an account? <a href="login.html" class="fw-semibold">Login here</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
